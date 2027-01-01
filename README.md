@@ -32,6 +32,16 @@ but passes unknown `additional_info` fields such as `listening_from` through to 
 
 Requires Python 3.11+.
 
+From [PyPI](https://pypi.org/project/listenbrainz-proxy/):
+
+```console
+python3 -m venv .venv
+.venv/bin/pip install listenbrainz-proxy
+.venv/bin/listenbrainz-proxy --version
+```
+
+For development from a source checkout:
+
 ```console
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
