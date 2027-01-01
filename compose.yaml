@@ -1,0 +1,20 @@
+# Marker proxy for a server's ListenBrainz submissions.
+#
+# Set LISTENBRAINZ_PROXY_MARKER to the matching [[server]].name in the adapter's
+# config.toml (and add it to that server's exclude_sources), then point the server at
+# http://listenbrainz-proxy:8080 (LMS) or http://listenbrainz-proxy:8080/1/ (Navidrome).
+#
+# Copy .env.example to .env or export the variables before `docker compose up -d`.
+# For a second server of the same kind, duplicate the service with another marker/port.
+
+services:
+  listenbrainz-proxy:
+    image: giof71/listenbrainz-proxy:latest
+    container_name: listenbrainz-proxy
+    restart: unless-stopped
+    environment:
+      LISTENBRAINZ_PROXY_MARKER: ${LISTENBRAINZ_PROXY_MARKER:-lms-shared}
+      LISTENBRAINZ_PROXY_UPSTREAM_TOKEN: ${LISTENBRAINZ_PROXY_UPSTREAM_TOKEN:-}
+      LISTENBRAINZ_PROXY_UPSTREAM_URL: ${LISTENBRAINZ_PROXY_UPSTREAM_URL:-https://api.listenbrainz.org}
+    ports:
+      - "${LISTENBRAINZ_PROXY_PORT:-8080}:8080"
