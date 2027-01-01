@@ -4,6 +4,11 @@ A tiny, stateless reverse proxy that stamps ListenBrainz submissions with an ins
 marker. It sits between a music server (LMS, Navidrome, …) and ListenBrainz or a
 ListenBrainz-compatible endpoint such as Multi-Scrobbler.
 
+It is designed to work with the
+[Subsonic ListenBrainz Adapter](https://github.com/GioF71/subsonic-listenbrainz-adapter).
+The proxy's marker identifies the server that produced a listen, so the adapter can exclude
+that server's own listens when writing plays back.
+
 ## Why
 
 LMS always sends `additional_info.listening_from = "LMS"` and Navidrome always sends
@@ -17,7 +22,8 @@ marker:
   `POST /1/submit-listens`;
 - everything else — headers, query strings, other endpoints, unknown fields and `playing_now`
   payloads — is passed through unchanged;
-- the adapter's `exclude_sources` can then skip exactly that instance's own listens.
+- the adapter's `exclude_sources` can then skip exactly that instance's own listens. See the
+  [Subsonic ListenBrainz Adapter](https://github.com/GioF71/subsonic-listenbrainz-adapter).
 
 The marker also survives Multi-Scrobbler: MS replaces `submission_client` with its own name
 but passes unknown `additional_info` fields such as `listening_from` through to ListenBrainz.
@@ -69,13 +75,21 @@ ND_LISTENBRAINZ_BASEURL=http://proxy:8080/1/
 
 Navidrome `path.Join`s endpoints onto the base URL, so include `/1/`.
 
-Adapter `config.toml`:
+Adapter `config.toml` in the
+[Subsonic ListenBrainz Adapter](https://github.com/GioF71/subsonic-listenbrainz-adapter):
 
 ```toml
 [[server]]
 name = "lms-shared"
+proxy_url = "http://proxy:8080"
 exclude_sources = ["lms-shared"]
 ```
+
+Set `exclude_sources` to the same marker configured on the proxy. When `proxy_url` is set,
+`slb doctor` probes `/healthz` and checks that the marker matches the server's effective
+`exclude_sources`. This lets the adapter ignore listens exported by this server while still
+delivering player listens to it. The adapter's README covers `exclude_sources` and the proxy
+check in more detail.
 
 ### Upstream through Multi-Scrobbler
 
