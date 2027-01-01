@@ -29,17 +29,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--marker",
         default=None,
         help=(
-            "value written to additional_info.listening_from "
-            "(default: $LISTENBRAINZ_PROXY_MARKER)"
+            "value written to additional_info.listening_from (default: $LISTENBRAINZ_PROXY_MARKER)"
         ),
     )
     parser.add_argument(
         "--listen",
         default=None,
         metavar="HOST:PORT",
-        help=(
-            "address to listen on (default: $LISTENBRAINZ_PROXY_LISTEN or 127.0.0.1:8080)"
-        ),
+        help=("address to listen on (default: $LISTENBRAINZ_PROXY_LISTEN or 127.0.0.1:8080)"),
     )
     parser.add_argument(
         "--upstream",
@@ -61,9 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def resolve_config(
-    args: argparse.Namespace, env: Mapping[str, str] | None = None
-) -> ProxyConfig:
+def resolve_config(args: argparse.Namespace, env: Mapping[str, str] | None = None) -> ProxyConfig:
     """Resolve CLI flags and environment variables into a validated proxy configuration."""
     environment = os.environ if env is None else env
 
@@ -72,13 +67,9 @@ def resolve_config(
         raise ProxyConfigError("marker is required (--marker or LISTENBRAINZ_PROXY_MARKER)")
 
     listen = args.listen or environment.get(LISTEN_ENV) or "127.0.0.1:8080"
-    upstream = (
-        args.upstream or environment.get(UPSTREAM_ENV) or "https://api.listenbrainz.org"
-    )
+    upstream = args.upstream or environment.get(UPSTREAM_ENV) or "https://api.listenbrainz.org"
     token_value = (
-        args.upstream_token
-        if args.upstream_token is not None
-        else environment.get(TOKEN_ENV)
+        args.upstream_token if args.upstream_token is not None else environment.get(TOKEN_ENV)
     )
     token = Secret(str(token_value).strip()) if token_value and str(token_value).strip() else None
 

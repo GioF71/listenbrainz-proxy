@@ -170,9 +170,7 @@ def test_submit_listens_is_rewritten_and_forwarded() -> None:
     assert str(request.url) == "https://lb.test/1/submit-listens"
     assert request.headers["Authorization"] == "Token secret"
     forwarded = json.loads(request.content)
-    assert (
-        forwarded["payload"][0]["track_metadata"]["additional_info"]["listening_from"] == MARKER
-    )
+    assert forwarded["payload"][0]["track_metadata"]["additional_info"]["listening_from"] == MARKER
 
 
 def test_other_endpoints_and_queries_pass_through_unchanged() -> None:

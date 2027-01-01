@@ -105,6 +105,26 @@ lines and headers are not logged, and configured secrets are scrubbed from log o
 
 ## Docker / Compose
 
+### Published images
+
+Multi-platform images (`linux/amd64`, `linux/arm64/v8`, `linux/arm/v7`) are published to:
+
+- [Docker Hub](https://hub.docker.com/r/giof71/listenbrainz-proxy) as
+  `giof71/listenbrainz-proxy`
+- [GitHub Container Registry](https://github.com/GioF71/listenbrainz-proxy/pkgs/container/listenbrainz-proxy)
+  as `ghcr.io/giof71/listenbrainz-proxy`
+
+Both registries carry the same tags. GitHub Actions publishes them when a `v*` tag is pushed;
+the workflow can also be run manually with an explicit tag.
+
+```console
+podman pull giof71/listenbrainz-proxy:latest
+# or: podman pull ghcr.io/giof71/listenbrainz-proxy:latest
+```
+
+The examples below use the Docker Hub name. Substitute `ghcr.io/giof71/listenbrainz-proxy`
+to use GHCR.
+
 ### Build the image
 
 ```console
@@ -133,8 +153,9 @@ podman run --rm -p 8080:8080 \
   giof71/listenbrainz-proxy:latest
 ```
 
-A Compose service is included in [`compose.yaml`](compose.yaml); configure it with `.env`
-(see [`.env.example`](.env.example)):
+A Compose service is included in [`compose.yaml`](https://github.com/GioF71/listenbrainz-proxy/blob/main/compose.yaml);
+configure it with `.env`
+(see [`.env.example`](https://github.com/GioF71/listenbrainz-proxy/blob/main/.env.example)):
 
 ```console
 podman compose up -d listenbrainz-proxy

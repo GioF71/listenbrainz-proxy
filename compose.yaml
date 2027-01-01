@@ -10,6 +10,8 @@
 services:
   listenbrainz-proxy:
     image: giof71/listenbrainz-proxy:latest
+    # Or use the GitHub Container Registry image:
+    # image: ghcr.io/giof71/listenbrainz-proxy:latest
     container_name: listenbrainz-proxy
     restart: unless-stopped
     environment:
